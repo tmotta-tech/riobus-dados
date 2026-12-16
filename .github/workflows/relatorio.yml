@@ -1,0 +1,64 @@
+name: Relatório
+
+# Compacta os dias encerrados, reescreve o branch `dados` em um único commit
+# (para o repositório não crescer com o histórico de arquivos pequenos),
+# roda o dbt e publica o relatório no GitHub Pages.
+on:
+  schedule:
+    - cron: "5 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  transformar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: branch-dados
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: dados
+          path: data
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - name: Compactar dias encerrados
+        run: python -m riobus_dados.compactar --dados data
+      - name: Reescrever o branch dados em um commit
+        working-directory: data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan novo
+          git add -A bronze
+          git commit -q -m "dados compactados $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q --force origin novo:dados
+      - name: dbt build
+        env:
+          RIOBUS_DADOS: data
+        run: dbt build --project-dir transform --profiles-dir transform
+      - name: Gerar relatório
+        run: python -m riobus_dados.relatorio --banco data/riobus.duckdb --saida site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  publicar:
+    needs: transformar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

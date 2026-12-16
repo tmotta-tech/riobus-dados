@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: dim_linhas
+    description: Linhas observadas nos feeds e o trajeto mais comum de cada uma.
+  - name: fct_frescor_coleta
+    description: Retrato de cada coleta. Quanto do mapa estava ao vivo naquele instante.
+    columns:
+      - name: coleta_id
+        data_tests: [unique, not_null]
+  - name: fct_frescor_linha_hora
+    description: >
+      Métrica principal. Mediana e p95 da idade do GPS por linha e hora, mais o
+      percentual de veículos fantasmas (sem sinal há mais de 30 minutos).
+  - name: fct_saude_fontes
+    description: Disponibilidade diária de cada feed, latência e taxa de descarte.

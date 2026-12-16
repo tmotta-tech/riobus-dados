@@ -1,0 +1,7 @@
+riobus:
+  target: duckdb
+  outputs:
+    duckdb:
+      type: duckdb
+      path: "{{ env_var('RIOBUS_DADOS', 'data') }}/riobus.duckdb"
+      threads: 4

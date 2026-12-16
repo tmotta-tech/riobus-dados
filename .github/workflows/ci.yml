@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check .
+      - name: Testes unitários
+        run: pytest -q
+      - name: dbt build com dados de amostra
+        env:
+          RIOBUS_DADOS: amostra
+        run: |
+          python scripts/gerar_amostra.py amostra
+          dbt build --project-dir transform --profiles-dir transform
+          python -m riobus_dados.relatorio --banco amostra/riobus.duckdb --saida site

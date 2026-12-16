@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: >
+      Arquivos Parquet gravados pela coleta (src/riobus_dados/coleta.py),
+      um arquivo por coleta e por fonte. Nunca são alterados depois de gravados.
+    tables:
+      - name: posicoes
+        description: Uma linha por veículo válido em cada coleta.
+        meta:
+          external_location: >-
+            read_parquet('{{ env_var('RIOBUS_DADOS', 'data') }}/bronze/posicoes/**/*.parquet',
+            hive_partitioning = false, union_by_name = true)
+      - name: coletas
+        description: Uma linha por tentativa de coleta, inclusive as que falharam.
+        meta:
+          external_location: >-
+            read_parquet('{{ env_var('RIOBUS_DADOS', 'data') }}/bronze/coletas/**/*.parquet',
+            hive_partitioning = false, union_by_name = true)

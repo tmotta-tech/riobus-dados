@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_posicoes
+    description: Posições normalizadas com idade do GPS e faixa (recente, defasado, fantasma).
+    columns:
+      - name: coleta_id
+        data_tests: [not_null]
+      - name: fonte
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["brt", "sppo"]
+      - name: veiculo_id
+        data_tests: [not_null]
+      - name: idade_gps_s
+        description: Segundos entre a geração da posição pelo GPS e a coleta.
+        data_tests: [not_null]
+      - name: faixa_idade
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["recente", "defasado", "fantasma"]
+
+  - name: stg_coletas
+    description: Uma linha por tentativa de coleta, com o status da fonte.
+    columns:
+      - name: coleta_id
+        data_tests: [unique, not_null]
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["ok", "vazio", "erro"]
