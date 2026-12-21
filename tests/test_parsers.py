@@ -2,6 +2,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
+from google.transit import gtfs_realtime_pb2
 
 from riobus_dados.parsers import (
     coordenada_valida,
@@ -9,7 +10,7 @@ from riobus_dados.parsers import (
     para_datetime,
     para_float,
     parse_brt,
-    parse_sppo,
+    parse_onibus,
 )
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -84,25 +85,46 @@ class TestBrt:
         assert r.descartes == {"horario_no_futuro": 1}
 
 
-class TestSppo:
-    def test_mantem_so_a_posicao_mais_recente_por_veiculo(self):
-        raw = """[
-          {"ordem":"A1","linha":"415","latitude":"-22,90","longitude":"-43,20","datahora":"%d","velocidade":"30"},
-          {"ordem":"A1","linha":"415","latitude":"-22,91","longitude":"-43,21","datahora":"%d","velocidade":"0"},
-          {"ordem":"B2","linha":"474","latitude":"-22,95","longitude":"-43,18","datahora":"%d"},
-          {"ordem":"C3","linha":"","latitude":"-22,95","longitude":"-43,18","datahora":"%d"}
-        ]""" % (EPOCH_MS - 60_000, EPOCH_MS, EPOCH_MS, EPOCH_MS)
-        r = parse_sppo(raw, AGORA)
-        assert {p.veiculo_id for p in r.posicoes} == {"A1", "B2"}
-        a1 = next(p for p in r.posicoes if p.veiculo_id == "A1")
-        assert a1.latitude == -22.91 and a1.velocidade_kmh == 0.0
-        assert r.descartes == {"repetido_na_janela": 1, "sem_linha": 1}
+class TestOnibus:
+    def _um(self, **campos):
+        feed = gtfs_realtime_pb2.FeedMessage()
+        feed.header.gtfs_realtime_version = "2.0"
+        e = feed.entity.add(id="x")
+        v = e.vehicle
+        v.vehicle.id = campos.get("id", "A1")
+        v.trip.route_id = campos.get("rota", "O0371AAA0A")
+        v.position.latitude = campos.get("lat", -22.9)
+        v.position.longitude = campos.get("lon", -43.2)
+        v.position.speed = campos.get("ms", 10)
+        if "ts" not in campos or campos["ts"]:
+            v.timestamp = campos.get("ts", EPOCH_MS // 1000)
+        return parse_onibus(feed.SerializeToString(), AGORA)
 
-    def test_usa_horario_de_envio_quando_falta_o_do_gps(self):
-        raw = '[{"ordem":"A1","linha":"415","latitude":-22.9,"longitude":-43.2,"datahoraenvio":"%d"}]' % EPOCH_MS
-        r = parse_sppo(raw, AGORA)
-        assert r.posicoes[0].gps_em == para_datetime(EPOCH_MS)
+    def test_amostra_real(self):
+        r = parse_onibus((FIXTURES / "onibus_amostra.pb").read_bytes(), AGORA)
+        assert r.erro is None
+        assert r.recebidos == len(r.posicoes) == 6
+        assert {p.fonte for p in r.posicoes} == {"onibus"}
+
+    def test_guarda_route_id_e_converte_velocidade(self):
+        p = self._um().posicoes[0]
+        assert p.linha == "O0371AAA0A"  # a tradução é da camada silver
+        assert p.velocidade_kmh == 36.0
+        assert p.latitude == -22.9
+        assert p.gps_em == para_datetime(EPOCH_MS)
 
     def test_velocidade_absurda_vira_nula(self):
-        raw = '[{"ordem":"A1","linha":"415","latitude":-22.9,"longitude":-43.2,"datahora":%d,"velocidade":900}]' % EPOCH_MS
-        assert parse_sppo(raw, AGORA).posicoes[0].velocidade_kmh is None
+        assert self._um(ms=277.5).posicoes[0].velocidade_kmh is None
+
+    @pytest.mark.parametrize(
+        "campos,motivo",
+        [({"lat": 0, "lon": 0}, "coordenada_invalida"), ({"rota": ""}, "sem_linha"),
+         ({"id": ""}, "sem_veiculo"), ({"ts": None}, "sem_horario")],
+    )
+    def test_descartes_contados(self, campos, motivo):
+        r = self._um(**campos)
+        assert not r.posicoes and r.descartes == {motivo: 1}
+
+    def test_resposta_que_nao_e_protobuf(self):
+        r = parse_onibus(b"<html>502 Bad Gateway</html>", AGORA)
+        assert r.erro and r.erro.startswith("protobuf_invalido")

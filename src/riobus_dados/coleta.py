@@ -20,7 +20,7 @@ import logging
 import sys
 import time
 from dataclasses import dataclass
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pyarrow as pa
@@ -33,11 +33,11 @@ log = logging.getLogger("riobus_dados.coleta")
 
 URLS = {
     "brt": "https://dados.mobilidade.rio/gps/brt",
-    "sppo": "https://dados.mobilidade.rio/gps/sppo",
+    # GTFS-RT. Substitui o /gps/sppo, que a Prefeitura desativou no fim de novembro de 2026.
+    "onibus": "https://dados.mobilidade.rio/gtfs/realtime/onibus/vehicle-positions",
 }
 USER_AGENT = "riobus-dados/0.1 (coleta de dados abertos; uso nao comercial)"
 LIMITE_BYTES = 80 * 1024 * 1024
-JANELA_SPPO = timedelta(minutes=3)
 
 SCHEMA_POSICOES = pa.schema([
     ("coleta_id", pa.string()),
@@ -75,18 +75,6 @@ class Download:
     corpo: bytes | None
     duracao_ms: int
     erro: str | None
-
-
-def montar_url(fonte: str, agora: datetime) -> str:
-    if fonte != "sppo":
-        return URLS[fonte]
-    fmt = "%Y-%m-%d %H:%M:%S"
-    fim = agora.astimezone(BRASILIA)
-    inicio = fim - JANELA_SPPO
-    return requests.Request(
-        "GET", URLS["sppo"],
-        params={"dataInicial": inicio.strftime(fmt), "dataFinal": fim.strftime(fmt)},
-    ).prepare().url  # type: ignore[return-value]
 
 
 def baixar(url: str, tentativas: int = 3, timeout: int = 45) -> Download:
@@ -129,7 +117,7 @@ def coletar_fonte(fonte: str, saida: Path, agora: datetime | None = None,
     """Coleta uma fonte e grava bronze. Nunca lança exceção por falha da fonte."""
     agora = agora or datetime.now(UTC)
     coleta_id = f"{agora:%Y%m%dT%H%M%SZ}_{fonte}"
-    download = download or baixar(montar_url(fonte, agora))
+    download = download or baixar(URLS[fonte])
 
     resultado = ResultadoParse()
     if download.corpo is not None and download.erro is None:
