@@ -26,6 +26,10 @@ jobs:
           ref: dados
           path: data
           fetch-depth: 1
+          # Só grava arquivos novos: não precisa baixar o histórico a cada 10 minutos.
+          filter: blob:none
+          sparse-checkout: README.md
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -37,7 +41,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bronze
+          git add --sparse bronze
           git diff --cached --quiet && exit 0
           git commit -q -m "coleta $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do git push -q && exit 0; git pull -q --rebase; done

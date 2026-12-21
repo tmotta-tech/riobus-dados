@@ -1,0 +1,12 @@
+version: 2
+
+seeds:
+  - name: rotas_gtfs
+    description: >
+      Número e nome de cada linha por route_id do GTFS oficial. O feed GTFS-RT dos ônibus só
+      traz o route_id. Atualizada com scripts/atualizar_rotas.py.
+    columns:
+      - name: route_id
+        data_tests: [unique, not_null]
+      - name: linha
+        data_tests: [not_null]

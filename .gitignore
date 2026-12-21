@@ -13,3 +13,4 @@ transform/.user.yml
 logs/
 *.duckdb
 *.duckdb.wal
+.wrangler/

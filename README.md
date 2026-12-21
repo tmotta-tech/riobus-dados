@@ -5,7 +5,7 @@
 
 > **Quando o ônibus aparece no mapa, de quanto tempo atrás é aquela posição?**
 
-Pipeline de dados aberto que coleta o GPS do BRT e dos ônibus municipais do Rio de Janeiro a cada 10 minutos, mede a idade de cada posição e registra quando os próprios feeds da Prefeitura saem do ar. Roda inteiro de graça, sem servidor: GitHub Actions, Parquet, DuckDB e dbt.
+Pipeline de dados aberto que coleta o GPS do BRT e dos ônibus municipais do Rio de Janeiro a cada 10 minutos, mede a idade de cada posição e registra quando os próprios feeds da Prefeitura saem do ar. Roda inteiro de graça, sem servidor: GitHub Actions, um cron da Cloudflare, Parquet, DuckDB e dbt.
 
 **Relatório ao vivo:** https://tmotta-tech.github.io/riobus-dados/
 
@@ -19,8 +19,9 @@ Nasceu do [RioBus RJ](https://github.com/tmotta-tech/riobus-rj-app), um app Andr
 flowchart LR
     subgraph Fontes["Dados abertos da Prefeitura"]
         BRT["/gps/brt"]
-        SPPO["/gps/sppo"]
+        ONIBUS["GTFS-RT dos ônibus<br/>(protobuf)"]
     end
+    CRON["Cloudflare Worker<br/>cron a cada 10 min"]
     subgraph Coleta["GitHub Actions · a cada 10 min"]
         C["coleta.py<br/>download com retry<br/>parsing defensivo<br/>validação"]
     end
@@ -35,7 +36,8 @@ flowchart LR
     R["Relatório estático<br/>GitHub Pages"]
 
     BRT --> C
-    SPPO --> C
+    ONIBUS --> C
+    CRON -. dispara .-> C
     C --> P
     C --> K
     P --> S
@@ -54,12 +56,14 @@ flowchart LR
 
 | Problema real nos feeds | Tratamento |
 |---|---|
+| Endereço dos ônibus trocado, de JSON para GTFS-RT | Parser novo em protobuf; só a coleta e uma tabela de rotas mudaram |
+| Ônibus sem número da linha, só o `route_id` do GTFS | O bronze guarda o código; a silver traduz com a seed [`rotas_gtfs`](transform/seeds/rotas_gtfs.csv). Sem tradução, o código aparece como está |
 | Lixo antes do JSON (BOM, texto do servidor) | `extrair_json` procura o primeiro `{` ou `[` |
 | Vírgula decimal: `"-22,87"` | `para_float` aceita os dois formatos |
 | Epoch em milissegundos enviado como texto | `para_datetime` aceita número ou texto, em segundos ou ms |
 | ISO com `Z` no fim, mas no horário de Brasília | O `Z` é ignorado e o horário é tratado como UTC−3 |
 | Coordenadas zeradas ou fora do município | Descartadas e contadas por motivo |
-| O mesmo ônibus repetido várias vezes na mesma resposta (SPPO) | Fica só a posição mais recente de cada veículo |
+| Velocidade impossível (até 999 km/h) | Vira `null`; a posição continua valendo |
 | Veículos sem linha (código `0`) | Viram `null` na camada silver e ficam fora dos rankings |
 | Resposta gzip sem cabeçalho avisando | Detecção pelos *magic bytes* |
 | Feed fora do ar | A coleta não quebra: grava `status = erro` com o código HTTP |
@@ -79,6 +83,8 @@ Tudo isso está coberto por testes em [`tests/`](tests).
 
 Os limites ficam em [`transform/dbt_project.yml`](transform/dbt_project.yml) (`vars`), num lugar só.
 
+> **BRT e ônibus não são comparáveis entre si.** O feed do BRT lista a frota toda, inclusive veículos parados há dias. O GTFS-RT dos ônibus só traz veículos em viagem e com sinal recente: quase 100% "ao vivo" ali mostra o filtro da origem, não um GPS melhor. Por isso o ranking de fantasmas é só do BRT.
+
 > A idade do GPS mede a **atualização do sinal**, não o atraso da viagem em relação ao horário programado.
 
 ## Qualidade e testes
@@ -88,11 +94,14 @@ Os limites ficam em [`transform/dbt_project.yml`](transform/dbt_project.yml) (`v
   - [`posicoes_unicas_sao_unicas`](transform/tests/posicoes_unicas_sao_unicas.sql): garante a idempotência. Recarregar o mesmo arquivo não muda nenhum número.
   - [`coletas_sem_posicoes_orfas`](transform/tests/coletas_sem_posicoes_orfas.sql): toda posição vem de uma coleta registrada.
   - [`percentuais_no_intervalo`](transform/tests/percentuais_no_intervalo.sql): recentes + defasados + fantasmas = total.
+- **Testes do agendador (Node):** quais workflows disparar em cada horário e falha visível com token recusado.
 - **CI:** lint (ruff), testes e `dbt build` sobre uma amostra a cada push.
 
 ## Decisões de projeto
 
 - **Por que DuckDB e não um banco ligado 24 h?** O GitHub Actions não mantém um processo entre execuções. Parquet versionado num branch + DuckDB dentro do job custa zero e o SQL é praticamente o mesmo do PostgreSQL.
+- **Por que um cron da Cloudflare?** O agendador do GitHub Actions pulava a maioria das execuções: de 16 a 21/12/2026, a coleta pedida a cada 10 minutos rodou a cada 5 horas, em média. Um [Worker](agendador/index.js) no plano gratuito agora dispara os workflows pela API. O token dele só acessa as Actions deste repositório.
+- **Um erro que era nosso, não da fonte.** Nesses mesmos dias os ônibus apareceram com 0% de disponibilidade, mas a coleta apontava para `/gps/sppo`, que a Prefeitura já tinha desativado. O endereço foi trocado e aquelas tentativas saíram da métrica (continuam no bronze).
 - **Por que um branch `dados` e não a `main`?** O código fica limpo e o histórico dos dados pode ser reescrito sem afetar o código.
 - **Arquivos pequenos:** cada coleta gera ~25 KB. Depois que o dia acaba, [`compactar.py`](src/riobus_dados/compactar.py) junta tudo num Parquet ordenado e o branch `dados` é reescrito num único commit, para o repositório não crescer com o histórico.
 - **Gravação atômica:** todo Parquet é escrito num `.tmp` e renomeado. Um arquivo nunca fica pela metade.
@@ -113,6 +122,7 @@ Sem internet: `python scripts/gerar_amostra.py amostra` e `RIOBUS_DADOS=amostra`
 
 ## Próximos passos
 
+- [ ] Retenção do bronze: guardar só os agregados dos dias antigos antes de o branch `dados` chegar perto de 1 GB
 - [ ] Chuva × atualização do GPS (dados do Alerta Rio)
 - [ ] Alvo PostgreSQL no dbt, com índices e `EXPLAIN ANALYZE` para a consulta "última posição de cada veículo"
 - [ ] Benchmark Pandas × Polars × DuckDB com os dados acumulados
@@ -120,7 +130,7 @@ Sem internet: `python scripts/gerar_amostra.py amostra` e `RIOBUS_DADOS=amostra`
 
 ## Stack
 
-`Python` `DuckDB` `dbt` `Parquet` `PyArrow` `SQL` `GitHub Actions` `pytest` `ruff`
+`Python` `DuckDB` `dbt` `Parquet` `PyArrow` `SQL` `GTFS-RT` `GitHub Actions` `Cloudflare Workers` `pytest` `ruff`
 
 ## Fonte dos dados
 

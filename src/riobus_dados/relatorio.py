@@ -133,7 +133,7 @@ def gerar(banco: Path, saida: Path) -> Path:
                round(100.0 * fantasmas / veiculos, 1)
         from gold.fct_frescor_coleta order by 2""")
     series = []
-    for fonte, nome in (("brt", "BRT"), ("sppo", "Ônibus municipais")):
+    for fonte, nome in (("brt", "BRT"), ("onibus", "Ônibus municipais")):
         pts = [(r[1], float(r[2])) for r in serie if r[0] == fonte]
         series.append(Serie(f"{nome}: ao vivo (≤ 2 min)", pts, f"s-{fonte}"))
     series.append(Serie("BRT: fantasmas (> 30 min)",
@@ -147,7 +147,7 @@ def gerar(banco: Path, saida: Path) -> Path:
                round(100.0 * count(*) filter (where p.faixa_idade = 'fantasma') / count(*), 1) as pct_f
         from silver.stg_posicoes p
         left join gold.dim_linhas d using (fonte, linha)
-        where p.linha is not null
+        where p.linha is not null and p.fonte = 'brt'
         group by 1, 2
         having count(*) >= {MIN_OBS_RANKING}
         order by pct_f desc, p95 desc nulls last
@@ -167,7 +167,7 @@ def gerar(banco: Path, saida: Path) -> Path:
 
     # --- blocos -----------------------------------------------------------
     cartoes = []
-    nomes = {"brt": "BRT", "sppo": "Ônibus municipais (SPPO)"}
+    nomes = {"brt": "BRT", "onibus": "Ônibus municipais"}
     for (fonte, quando, veic, _rec, defas, fant, sem_linha, pct, med, p95) in ultimo:
         cartoes.append(f"""
         <article class="cartao">
@@ -183,7 +183,7 @@ def gerar(banco: Path, saida: Path) -> Path:
           <p class="nota">Coleta de {quando:%d/%m/%Y às %H:%M}</p>
         </article>""")
     fontes_coletadas = {r[0] for r in ultimo}
-    for fonte in ("brt", "sppo"):
+    for fonte in ("brt", "onibus"):
         if fonte not in fontes_coletadas:
             cartoes.append(f"""
         <article class="cartao fora">
@@ -241,17 +241,17 @@ PAGINA = """<!DOCTYPE html>
 <style>
 :root {{
   --fundo:#f7f6f2; --papel:#ffffff; --tinta:#1c1d1f; --suave:#5d6066; --linha:#e3e1da;
-  --brt:#1f6feb; --sppo:#d97706; --fantasma:#9b2c5f; --trilho:#ecebe6;
+  --brt:#1f6feb; --onibus:#d97706; --fantasma:#9b2c5f; --trilho:#ecebe6;
 }}
 @media (prefers-color-scheme: dark) {{
   :root:not([data-theme="light"]) {{
     --fundo:#121314; --papel:#1b1c1e; --tinta:#ececea; --suave:#a1a3a8; --linha:#2c2e31;
-    --brt:#5b9bff; --sppo:#f5a524; --fantasma:#e0729f; --trilho:#26282b;
+    --brt:#5b9bff; --onibus:#f5a524; --fantasma:#e0729f; --trilho:#26282b;
   }}
 }}
 :root[data-theme="dark"] {{
   --fundo:#121314; --papel:#1b1c1e; --tinta:#ececea; --suave:#a1a3a8; --linha:#2c2e31;
-  --brt:#5b9bff; --sppo:#f5a524; --fantasma:#e0729f; --trilho:#26282b;
+  --brt:#5b9bff; --onibus:#f5a524; --fantasma:#e0729f; --trilho:#26282b;
 }}
 * {{ box-sizing:border-box; }}
 body {{ margin:0; background:var(--fundo); color:var(--tinta);
@@ -276,12 +276,12 @@ figure {{ margin:0; }} svg {{ width:100%; height:auto; display:block; }}
 .grade {{ stroke:var(--linha); stroke-width:1; }}
 .eixo {{ fill:var(--suave); font-size:11px; }}
 .serie {{ fill:none; stroke-width:2.2; stroke-linejoin:round; }}
-.s-brt {{ stroke:var(--brt); fill:var(--brt); }} .s-sppo {{ stroke:var(--sppo); fill:var(--sppo); }}
+.s-brt {{ stroke:var(--brt); fill:var(--brt); }} .s-onibus {{ stroke:var(--onibus); fill:var(--onibus); }}
 .s-fantasma {{ stroke:var(--fantasma); fill:var(--fantasma); stroke-dasharray:5 4; }}
 path.serie {{ fill:none; }}
 figcaption {{ display:flex; flex-wrap:wrap; gap:14px; margin-top:8px; font-size:.85rem; color:var(--suave); }}
 .leg::before {{ content:""; display:inline-block; width:14px; height:3px; margin-right:6px; vertical-align:middle; background:currentColor; }}
-.leg.s-brt {{ color:var(--brt); }} .leg.s-sppo {{ color:var(--sppo); }} .leg.s-fantasma {{ color:var(--fantasma); }}
+.leg.s-brt {{ color:var(--brt); }} .leg.s-onibus {{ color:var(--onibus); }} .leg.s-fantasma {{ color:var(--fantasma); }}
 .barras {{ list-style:none; margin:0; padding:0; display:grid; gap:8px; }}
 .barras li {{ display:grid; grid-template-columns:minmax(80px, 120px) 1fr minmax(120px, auto); gap:10px; align-items:center; font-size:.88rem; }}
 .rot {{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:600; }}
@@ -305,7 +305,7 @@ a {{ color:var(--brt); }}
 <body>
 <main>
   <h1>Quando o ônibus aparece no mapa, de quanto tempo atrás é aquela posição?</h1>
-  <p class="sub">Um pipeline aberto que coleta o GPS do BRT e dos ônibus municipais do Rio a cada poucos minutos,
+  <p class="sub">Um pipeline aberto que coleta o GPS do BRT e dos ônibus municipais do Rio a cada 10 minutos,
   mede a idade de cada posição e registra quando os próprios feeds saem do ar.</p>
   <p class="meta">{n_coletas} coletas · {n_obs} observações · {n_veic} veículos · {n_linhas} linhas ·
   período {periodo} · atualizado em {gerado}</p>
@@ -317,9 +317,9 @@ a {{ color:var(--brt); }}
   <p class="sub">Percentual de veículos do feed com posição de até 2 minutos no momento da coleta.</p>
   <div class="painel">{grafico}</div>
 
-  <h2>Linhas com mais veículos fantasmas</h2>
+  <h2>Linhas do BRT com mais veículos fantasmas</h2>
   <p class="sub">Fantasma: veículo que continua no feed, mas cuja última posição tem mais de 30 minutos.
-  Só entram linhas com pelo menos {min_obs} observações.</p>
+  Só entram linhas com pelo menos {min_obs} observações. Os ônibus municipais ficam de fora: o feed deles já não traz veículos sem sinal.</p>
   <div class="painel">{barras}</div>
 
   <h2>BRT ao vivo por hora do dia</h2>
@@ -340,8 +340,12 @@ a {{ color:var(--brt); }}
     <li><b>Faixas:</b> ao vivo até 2 min; defasado de 2 a 30 min; fantasma acima de 30 min.</li>
     <li>Registros com coordenadas fora do município, sem horário ou com horário no futuro são descartados
     e contados na tabela de saúde.</li>
-    <li>A coleta roda no GitHub Actions, cujo agendamento pode atrasar alguns minutos em horários de pico.
-    Os horários estão em Brasília (UTC−3).</li>
+    <li><b>BRT e ônibus não são comparáveis entre si.</b> O feed do BRT lista a frota toda, inclusive veículos
+    parados há dias. O dos ônibus (GTFS-RT) só traz veículos em viagem e com sinal recente, então um percentual
+    alto ali mostra o filtro da origem, não um GPS melhor.</li>
+    <li>De 16 a 21/12/2026 a coleta rodou poucas vezes por dia, por limitação do agendador do GitHub, e só com
+    dados do BRT. Os ônibus entraram em 21/12/2026, quando a coleta passou a usar o endereço novo da Prefeitura.</li>
+    <li>Os horários estão em Brasília (UTC−3).</li>
     <li>Fonte: dados abertos de mobilidade da Prefeitura do Rio (<code>dados.mobilidade.rio</code>).
     Este projeto é independente e não tem relação com a Prefeitura.</li>
   </ul>

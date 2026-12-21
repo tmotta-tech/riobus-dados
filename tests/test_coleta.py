@@ -3,7 +3,7 @@ from pathlib import Path
 
 import duckdb
 
-from riobus_dados.coleta import Download, coletar_fonte, montar_url
+from riobus_dados.coleta import Download, coletar_fonte
 
 FIXTURES = Path(__file__).parent / "fixtures"
 AGORA = datetime(2026, 12, 16, 23, 46, 0, tzinfo=UTC)
@@ -26,23 +26,17 @@ def test_coleta_ok_grava_posicoes_e_registro(tmp_path):
 
 
 def test_fonte_fora_do_ar_registra_erro_sem_posicoes(tmp_path):
-    r = coletar_fonte("sppo", tmp_path, AGORA, Download(404, b'{"message":"no Route"}', 80, "HTTP 404"))
+    r = coletar_fonte("onibus", tmp_path, AGORA, Download(404, b'{"message":"no Route"}', 80, "HTTP 404"))
     assert r["status"] == "erro" and r["http_status"] == 404
     assert not (tmp_path / "bronze/posicoes").exists()
     assert len(_ler(tmp_path, "bronze/coletas/**/*.parquet")) == 1
 
 
 def test_resposta_vazia(tmp_path):
-    r = coletar_fonte("sppo", tmp_path, AGORA, Download(200, b"[]", 50, None))
+    r = coletar_fonte("brt", tmp_path, AGORA, Download(200, b'{"veiculos": []}', 50, None))
     assert r["status"] == "vazio"
 
 
 def test_timeout(tmp_path):
     r = coletar_fonte("brt", tmp_path, AGORA, Download(None, None, 45000, "ReadTimeout: ..."))
     assert r["status"] == "erro" and r["bytes"] is None
-
-
-def test_url_sppo_usa_janela_em_horario_de_brasilia():
-    url = montar_url("sppo", AGORA)
-    assert "dataInicial=2026-12-16+20%3A43%3A00" in url
-    assert "dataFinal=2026-12-16+20%3A46%3A00" in url

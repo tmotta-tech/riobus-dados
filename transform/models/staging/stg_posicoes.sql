@@ -6,12 +6,18 @@ with fonte as (
 )
 
 select
-    coleta_id,
-    fonte,
-    veiculo_id,
+    f.coleta_id,
+    f.fonte,
+    f.veiculo_id,
     -- Linha "0" é usada pelo feed para veículo sem serviço atribuído (garagem).
-    case when linha in ('0', '00', '000') then null else linha end           as linha,
-    trajeto,
+    -- O feed dos ônibus manda o route_id do GTFS; sem tradução conhecida, o código
+    -- fica como está, para nenhuma linha sumir em silêncio.
+    case
+        when f.linha in ('0', '00', '000') then null
+        when f.fonte = 'onibus' then coalesce(r.linha, f.linha)
+        else f.linha
+    end                                                                      as linha,
+    coalesce(f.trajeto, r.nome)                                              as trajeto,
     sentido,
     latitude,
     longitude,
@@ -25,4 +31,5 @@ select
         when epoch(coletado_em) - epoch(gps_em) <= {{ var('idade_fantasma_s') }} then 'defasado'
         else 'fantasma'
     end                                                                      as faixa_idade
-from fonte
+from fonte f
+left join {{ ref('rotas_gtfs') }} r on f.fonte = 'onibus' and r.route_id = f.linha

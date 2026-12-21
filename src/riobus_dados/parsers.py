@@ -7,7 +7,7 @@ Os feeds abertos têm vários problemas conhecidos (aprendidos no app RioBus RJ)
 * epoch em milissegundos enviado como string;
 * timestamps ISO com sufixo "Z" que na verdade estão no horário de Brasília;
 * coordenadas zeradas ou fora do município;
-* o mesmo veículo repetido várias vezes na mesma resposta (SPPO).
+* velocidades impossíveis (acima de 150 km/h).
 
 Cada função aqui recebe o texto bruto e devolve registros normalizados, sem
 lançar exceção por causa de um registro ruim: registros inválidos são contados
@@ -22,6 +22,9 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta, timezone
 from typing import Any
+
+from google.protobuf.message import DecodeError
+from google.transit import gtfs_realtime_pb2
 
 BRASILIA = timezone(timedelta(hours=-3))  # sem horário de verão desde 2019
 
@@ -231,41 +234,43 @@ def parse_brt(raw: str | bytes, coletado_em: datetime) -> ResultadoParse:
     return resultado
 
 
-def parse_sppo(raw: str | bytes, coletado_em: datetime) -> ResultadoParse:
-    """SPPO (ônibus municipais): lista com várias posições por veículo na janela.
+def parse_onibus(raw: str | bytes, coletado_em: datetime) -> ResultadoParse:
+    """Ônibus municipais: GTFS-RT `vehicle-positions` (protobuf).
 
-    Mantém só a posição mais recente de cada veículo, porque a pergunta do
-    projeto é "qual a idade do que o passageiro vê agora no mapa".
+    O feed não traz o número da linha, só o `route_id` do GTFS. A camada bronze
+    guarda o código como veio e a tradução fica na silver (seed `rotas_gtfs`),
+    para que uma tabela de rotas mais nova corrija também as coletas antigas.
     """
     resultado = ResultadoParse()
+    feed = gtfs_realtime_pb2.FeedMessage()
     try:
-        dados = extrair_json(raw)
-    except ValueError as exc:
-        resultado.erro = f"json_invalido: {exc}"
+        feed.ParseFromString(raw if isinstance(raw, bytes) else raw.encode())
+    except DecodeError as exc:
+        resultado.erro = f"protobuf_invalido: {exc}"
         return resultado
-    if not isinstance(dados, list):
-        resultado.erro = "formato_inesperado"
-        return resultado
-    resultado.recebidos = len(dados)
-    mais_recente: dict[str, Posicao] = {}
-    for obj in dados:
+    veiculos = [e.vehicle for e in feed.entity if e.HasField("vehicle")]
+    resultado.recebidos = len(veiculos)
+    for v in veiculos:
         pos = _validar(
-            resultado, "sppo", obj, coletado_em,
-            id_campos=("ordem", "id_veiculo"),
-            linha_campos=("linha", "servico"),
-            gps_campos=("datahora", "datetime", "datahoraenvio", "datahoraservidor"),
+            resultado, "onibus",
+            {
+                "id": v.vehicle.id,
+                "route_id": v.trip.route_id,
+                "latitude": round(v.position.latitude, 6) if v.HasField("position") else None,
+                "longitude": round(v.position.longitude, 6) if v.HasField("position") else None,
+                "timestamp": v.timestamp or None,
+                # O GTFS-RT define velocidade em m/s.
+                "velocidade": round(v.position.speed * 3.6, 1) if v.position.HasField("speed") else None,
+                "sentido": str(v.trip.direction_id) if v.trip.HasField("direction_id") else None,
+            },
+            coletado_em,
+            id_campos=("id",),
+            linha_campos=("route_id",),
+            gps_campos=("timestamp",),
         )
-        if not pos:
-            continue
-        atual = mais_recente.get(pos.veiculo_id)
-        if atual is None or pos.gps_em >= atual.gps_em:
-            if atual is not None:
-                resultado.descartar("repetido_na_janela")
-            mais_recente[pos.veiculo_id] = pos
-        else:
-            resultado.descartar("repetido_na_janela")
-    resultado.posicoes = list(mais_recente.values())
+        if pos:
+            resultado.posicoes.append(pos)
     return resultado
 
 
-PARSERS = {"brt": parse_brt, "sppo": parse_sppo}
+PARSERS = {"brt": parse_brt, "onibus": parse_onibus}

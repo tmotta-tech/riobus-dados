@@ -6,6 +6,7 @@ profile: riobus
 model-paths: ["models"]
 test-paths: ["tests"]
 macro-paths: ["macros"]
+seed-paths: ["seeds"]
 target-path: "target"
 clean-targets: ["target", "dbt_packages"]
 
@@ -14,6 +15,12 @@ vars:
   # no README e iguais em todos os modelos.
   idade_recente_s: 120      # até 2 min: o que o passageiro espera ver
   idade_fantasma_s: 1800    # mais de 30 min: veículo provavelmente fora de operação
+
+seeds:
+  riobus:
+    +schema: silver
+    rotas_gtfs:
+      +column_types: {route_id: varchar, linha: varchar, nome: varchar}
 
 models:
   riobus:

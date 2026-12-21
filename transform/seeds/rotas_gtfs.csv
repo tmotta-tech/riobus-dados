@@ -1,0 +1,495 @@
+route_id,linha,nome
+20000101130,10,Santa Cruz - Terminal Alvorada
+20000111110,11,Santa Cruz - Terminal Alvorada
+20000121130,12,Terminal Pingo d'Água - Terminal Alvorada
+20000131130,13,Terminal Mato Alto - Terminal Alvorada
+20000141130,14,Santa Eugênia - Terminal Recreio
+20000151130,15,Terminal Curral Falso - Terminal Alvorada
+20000161130,16,Magarça - Terminal Alvorada
+20000171110,17,Campo Grande - Santa Cruz
+20000181130,18,Pontal - Terminal Jardim Oceânico
+20000191130,19,Terminal Pingo d'Água - Salvador Allende
+20000201130,20,Santa Cruz - Salvador Allende
+20000221110,22,Terminal Alvorada - Terminal Jardim Oceânico
+20000251130,25,Terminal Mato Alto - Terminal Alvorada
+20000281130,28,Terminal Pingo d'Água - Terminal Curral Falso
+20000311140,31,Vicente de Carvalho - Terminal Alvorada
+20000351110,35,Terminal Madureira - Terminal Alvorada
+20000401130,40,Terminal Madureira - Terminal Alvorada
+20000411130,41,Terminal Madureira - Terminal Recreio
+20000421110,42,Galeão - Madureira
+20000431130,43,Terminal Fundão - Santa Efigênia
+20000461130,46,Penha - Terminal Alvorada
+20000501110,50,Terminal Jardim Oceânico - Terminal Centro Olímpico
+20000511110,51,Terminal Deodoro - Terminal Recreio
+20000521110,52,Terminal Deodoro - Terminal Alvorada
+20000531130,53,Terminal Sulacap - Terminal Alvorada
+20000601110,60,Terminal Deodoro - Terminal Gentileza
+20000611130,61,Terminal Deodoro - Terminal Gentileza
+20000671130,67,Terminal Campo Grande - Terminal Deodoro
+20000681130,68,Bangu - Terminal Deodoro
+20000701110,70,Terminal Margaridas - Terminal Gentileza
+20000731130,73,Terminal Margaridas - Terminal Gentileza
+20000801110,80,Penha - Terminal Gentileza
+20000901110,90,Terminal Fundão - Terminal Gentileza
+20000EXEC1110,ESP01,Galeão - Terminal Gentileza
+E2110AAA0A,2110,Gardênia Azul - Castelo
+E2111AAA0A,2111,Praça Seca - Castelo
+E2112AAA0A,2112,Taquara - Castelo
+E2114AAA0A,2114,Freguesia - Castelo
+E2303AAA0A,2303,Cesarão - Carioca
+E2305AAA0A,2305,Jardim América - Castelo
+E2307AAA0A,2307,Jardim 7 de Abril - Carioca
+E2308AAA0A,2308,Cosmos - Carioca
+E2309AAA0A,2309,Urucânia - Carioca
+E2310AAA0A,2310,Bangu - Candelária
+E2334AAA0A,2334,Campo Grande - Castelo
+E2335AAA0A,2335,Santa Cruz - Castelo
+E2336AAA0A,2336,Campo Grande - Castelo
+E2337AAA0A,2337,Santa Cruz - Castelo
+E2338AAA0A,2338,Terminal Campo Grande - Castelo
+E2339AAA0A,2339,Campo Grande - Castelo
+E2342AAA0A,2342,Bananal - Castelo
+E2343AAA0A,2343,Ribeira - Castelo
+E2344AAA0A,2344,Bancários - Castelo
+E2345AAA0A,2345,Vila Valqueire - Castelo
+E2381AAA0A,2381,Pedra de Guaratiba - Castelo
+E2383AAA0A,2383,Sepetiba - Carioca
+E2613AAA0A,2613,Riocentro - Metrô Del Castilho
+E2614AAA0A,2614,Terminal Alvorada - Metrô Del Castilho
+E2802AAA0A,2802,Santa Cruz - Barra da Tijuca
+E2803AAA0A,2803,Vila Kennedy - Terminal Alvorada
+E2804AAA0A,2804,Bangu - Barra da Tijuca
+O0006AAA0A,006,Silvestre - Castelo
+O0007AAA0A,007,Silvestre - Central do Brasil
+O0007AAN0A,SN007,Silvestre - Central
+O0010AAA0A,010,Bairro de Fátima - Central do Brasil
+O0014AAA0A,LECD135,Paula Matos - Central do Brasil
+O0100AAA0A,100,General Osório - Central
+O0104AAA0A,104,São Conrado - Terminal Gentileza
+O0104AAN0A,SN104,São Conrado - Terminal Gentileza
+O0107AAA0A,107,Central - Urca
+O0109AAA0A,LECD131,São Conrado - Terminal Gentileza
+O0111AAA0A,LECD134,Central do Brasil - Leblon
+O0117AAA0A,117,Central - Cosme Velho
+O0133AAA0A,133,Largo do Machado - Terminal Gentileza
+O0133AAN0A,SN133,Largo do Machado - Terminal Gentileza
+O0157AAA0A,LECD127,Gávea - Rodoviária
+O0160AAA0A,160,Terminal Gentileza - Leblon
+O0161AAA0A,161,Terminal Gentileza - Ipanema
+O0162AAA0A,162,Terminal Gentileza - Alto Gávea
+O0164AAA0A,LECD136,Terminal Gentileza - Leme
+O0165AAA0A,165,Terminal Gentileza - Cosme Velho
+O0167AAA0A,167,Terminal Gentileza - Urca
+O0169AAA0A,169,Terminal Gentileza - General Osório
+O0201AAA0A,201,Santa Alexandrina - Castelo
+O0202AAA0A,202,Rio Comprido - Castelo
+O0209AAA0A,209,Candelária - Caju
+O0209AAN0A,SN209,Candelária - Caju
+O0210AAA0A,210,Caju - Candelária
+O0217AAA0A,217,Andaraí - Carioca
+O0220AAA0A,220,Usina - Candelária
+O0229AAA0A,229,Usina - Castelo
+O0232AAA0A,232,Lins de Vasconcelos - Castelo
+O0232AAN0A,SN232,Lins de Vasconcelos - Castelo
+O0238AAA0A,238,Água Santa - Castelo
+O0238AAN0A,SN238,Água Santa - Castelo
+O0239AAA0A,239,Água Santa - Passeio
+O0247AAA0A,247,Camarista Méier - Passeio
+O0249AAA0A,249,Água Santa - Carioca
+O0254AAA0A,254,Madureira - Candelária
+O0265AAA0A,265,Marechal Hermes - Castelo
+O0265AAN0A,SN265,Marechal Hermes - Castelo
+O0265AAP0A,SP265,Marechal Hermes - Terminal Gentileza
+O0275AAA0A,275,Méier - Candelária
+O0277AAA0A,277,Rocha Miranda - Candelária
+O0292AAA0A,292,Engenho da Rainha - Castelo
+O0292AAN0A,SN292,Engenho da Rainha - Castelo
+O0296AAA0A,296,Irajá - Castelo
+O0298AAA0A,298,Acari - Castelo
+O0298AAN0A,SN298,Acari - Castelo
+O0300AAA0A,300,Terminal Sulacap - Candelária
+O0300AAR0A,SR300,Terminal Sulacap - Candelária
+O0301AAA0A,301,Terminal Gentileza - Terminal Alvorada
+O0302AAA0A,302,Terminal Gentileza - Terminal Alvorada
+O0302AAN0A,SN302,Terminal Gentileza - Terminal Alvorada
+O0306AAA0A,306,Praça Seca - Castelo
+O0311AAA0A,311,Engenheiro Leal - Candelária
+O0312AAA0A,312,Olaria - Candelária
+O0312AAN0A,SN312,Penha - Candelária
+O0313AAA0A,313,Penha (Grotão) - Praça Tiradentes
+O0315AAA0A,315,Central - Recreio dos Bandeirantes
+O0319AAA0A,319,Terminal Alvorada - Central do Brasil
+O0319AAN0A,SN319,Terminal Alvorada - Terminal Gentileza
+O0319AAV0A,SV319,Terminal Alvorada - Central do Brasil
+O0321AAA0A,321,Bancários - Castelo
+O0323AAA0A,323,Bananal - Castelo
+O0324AAA0A,324,Ribeira - Candelária
+O0324AAN0A,SN324,Ribeira - Candelária
+O0324AAP0A,SP324,Ribeira - Terminal Fundão
+O0325AAA0A,325,Ribeira - Castelo
+O0326AAA0A,326,Bancários - Candelária
+O0326AAPBA,SPB326,Bancários - Terminal Fundão
+O0327AAA0A,327,Ribeira - Castelo
+O0328AAA0A,328,Bananal - Candelária
+O0328AAN0A,SN328,Bananal - Candelária
+O0328AAP0A,SP328,Bananal - Terminal Fundão
+O0328AAR0A,SR328,Bananal - Candelária
+O0329AAA0A,329,Bancários - Candelária
+O0329AAP0A,SP329,Bancários - Terminal Fundão
+O0335AAA0A,335,Cordovil - Tiradentes
+O0338AAA0A,338,Taquara - Candelária
+O0341AAA0A,341,Taquara - Candelária
+O0342AAA0A,342,Jardim América - Castelo
+O0342AAR0A,SR342,Jardim América - Castelo
+O0343AAA0A,343,Jardim Oceânico - Candelária
+O0343AAP0A,SP343,Rio das Pedras - Candelária
+O0348AAA0A,348,Riocentro - Candelária
+O0349AAA0A,349,Rocha Miranda - Castelo
+O0350AAA0A,350,Irajá - Castelo
+O0352AAA0A,352,Riocentro - Candelária
+O0353AAA0A,353,Gardênia Azul - Terminal Gentileza
+O0353AAN0A,SN353,Gardênia Azul - Terminal Gentileza
+O0355AAA0A,355,Madureira - Praça Tiradentes
+O0355AAN0A,SN355,Madureira - Praça Tiradentes
+O0355AAR0A,SR355,Madureira - Praça Tiradentes
+O0361AAA0A,361,Recreio dos Bandeirantes - Castelo
+O0362AAA0A,362,Honório Gurgel - Castelo
+O0362AAR0A,SR362,Honório Gurgel - Castelo
+O0363AAA0A,363,Vila Valqueire - Candelária
+O0363AAN0A,SN363,Vila Valqueire - Candelária
+O0363AAV0A,SV363,Vila Valqueire - Candelária
+O0368AAA0A,368,Riocentro - Candelária
+O0368AAN0A,SN368,Riocentro - Candelária
+O0369AAA0A,369,Bangu - Candelária
+O0371AAA0A,371,Praça Seca - Praça Tiradentes
+O0378AAA0A,378,Marechal Hermes - Castelo
+O0378AAR0A,SR378,Marechal Hermes - Castelo
+O0380AAA0A,380,Curicica - Candelária
+O0383AAA0A,383,Realengo - Praça da República
+O0383AAN0A,SN383,Realengo - Praça da República
+O0384AAA0A,384,Pavuna - Passeio
+O0384AAR0A,SR384,Pavuna - Passeio
+O0385AAA0A,385,Village Pavuna - Passeio
+O0386AAA0A,386,Anchieta - Candelária
+O0386AAR0A,SR386,Anchieta - Candelária
+O0388AAA0A,388,Santa Cruz - Candelária
+O0388AAN0A,SN388,Santa Cruz - Candelária
+O0388AAR0A,SR388,Santa Cruz - Candelária
+O0389AAP0A,SP389,Vila Aliança - Terminal Deodoro
+O0390AAA0A,390,Curicica - Candelária
+O0391AAV0A,SV391,Padre Miguel - Praça da República
+O0393AAA0A,393,Bangu - Candelária
+O0393AAN0A,SN393,Bangu - Candelária
+O0393AAR0A,SR393,Bangu - Candelária
+O0397AAA0A,397,Terminal Campo Grande - Candelária
+O0397AAN0A,SN397,Terminal Campo Grande - Candelária
+O0397AAR0A,SR397,Terminal Campo Grande - Candelária
+O0399AAA0A,399,Pavuna - Passeio
+O0399AAN0A,SN399,Pavuna - Passeio
+O0399AAR0A,SR399,Pavuna - Passeio
+O0404AAP0A,SP404,Caju - Leblon
+O0409AAA0A,409,Saens Peña - Horto
+O0410AAA0A,410,Saens Peña - Gávea
+O0410AAN0A,LECD139,Saens Peña - Gávea
+O0415AAA0A,415,Usina - Leblon
+O0415AAN0A,SN415,Usina - Leblon
+O0416AAA0A,416,Saens Peña - Horto
+O0422AAA0A,422,Grajaú - Cosme Velho
+O0422AAN0A,SN422,Grajaú - Cosme Velho
+O0426AAA0A,426,Usina - Jardim de Alah
+O0433AAA0A,LECD150,Grajaú - Metrô Siqueira Campos
+O0435AAA0A,LECD151,Grajaú - Leblon
+O0448AAA0A,448,Furnas - São Conrado
+O0455AAA0A,455,Méier - Copacabana
+O0456AAA0A,LECD132,Norte Shopping - Copacabana
+O0457AAA0A,457,Abolição - Copacabana
+O0457AAN0A,SN457,Abolição - Copacabana
+O0461AAA0A,461,São Cristóvão - Ipanema
+O0472AAA0A,472,Triagem - Leme
+O0473AAA0A,473,São Januário - Lido
+O0474AAA0A,474,Jacaré - Copacabana
+O0474AAN0A,SN474,Méier - Copacabana
+O0474AAV0A,SV474,Jacaré - Copacabana
+O0475AAA0A,LECD133,Metrô São Cristóvão - Leblon
+O0476AAA0A,476,Méier - Leblon
+O0483AAA0A,483,Penha - General Osório
+O0483AAN0A,SN483,Penha - General Osório
+O0483AAPAA,SPA483,Fiocruz - General Osório
+O0483AAPBA,SPB483,Parque União - General Osório
+O0483AAV0A,SV483,General Osório - Penha
+O0484AAA0A,484,Olaria - General Osório
+O0485AAA0A,485,Fundão - General Osório
+O0485AAP0A,SP485,Cidade Nova - Fundão
+O0486AAA0A,486,Fundão - General Osório
+O0492AAA0A,492,Bancários - Prado Júnior
+O0497AAA0A,497,Penha - Largo do Machado
+O0497AAN0A,SN497,Penha - Largo do Machado
+O0498AAA0A,498,Circular da Penha - Largo do Machado
+O0507AAA0A,507,Silvestre - Largo do Machado
+O0513AAA0A,513,Urca - Botafogo
+O0518AAA0A,518,Urca - Botafogo
+O0519AAA0A,519,Urca - Copacabana
+O0536AAA0A,LECD138,Rocinha - Leme
+O0539AAA0A,539,Rocinha - Leme
+O0550AAA0A,550,Cidade de Deus - Gávea
+O0550AAN0A,SN550,Cidade de Deus - Gávea
+O0550AAPAA,SPA550,Cidade de Deus - Rocinha
+O0550AAPBA,SPB550,Tijuquinha - Gávea
+O0552AAA0A,552,Terminal Alvorada - Rio Sul
+O0552AAN0A,LECD149,Terminal Alvorada - Metrô Botafogo
+O0553AAA0A,553,Recreio dos Bandeirantes - Rio Sul
+O0554AAA0A,554,Piabas - Rio Sul
+O0554AAN0A,SN554,Piabas - Metrô Botafogo
+O0555AAA0A,555,Rio das Pedras - Gávea
+O0557AAA0A,557,Rio das Pedras - Copacabana
+O0565AAA0A,565,Tanque - Gávea
+O0565AAN0A,SN565,Tanque - Gávea
+O0583AAA0A,583,Cosme Velho - Leblon
+O0584AAA0A,584,Cosme Velho - Leblon
+O0585AAA0A,585,Largo do Machado - Jardim de Alah
+O0600AAA0A,600,Taquara - Saens Peña
+O0600AAN0A,SN600,Taquara - Saens Peña
+O0601AAA0A,601,Santa Maria - Saens Peña
+O0603AAA0A,603,Usina - Saens Peña
+O0606AAA0A,606,Engenho de Dentro - Terminal Gentileza
+O0606AAV0A,SV606,Engenho de Dentro - Terminal Gentileza
+O0607AAA0A,607,Cascadura - Rio Comprido
+O0608AAA0A,608,Grajaú - Saens Peña
+O0610AAA0A,610,Del Castilho - Tanque
+O0611AAA0A,611,Camorim - Del Castilho
+O0613AAA0A,613,Vargem Grande - Del Castilho
+O0613AAPAA,SPA613,Riocentro - Del Castilho
+O0614AAA0A,614,Del Castilho - Terminal Alvorada
+O0616AAA0A,616,Del Castilho - Fundão
+O0621AAA0A,621,Penha - Saens Peña
+O0622AAA0A,622,Penha - Saens Peña
+O0623AAA0A,623,Penha - Saens Peña
+O0624AAA0A,624,Mariópolis - Praça da Bandeira
+O0624AAN0A,SN624,Mariópolis - Praça da República
+O0624AAV0A,SV624,Mariópolis - Praça da Bandeira
+O0625AAA0A,625,Olaria - Saens Peña
+O0626AAA0A,626,Saens Peña - Muda
+O0627AAA0A,627,Inhaúma - Saens Peña
+O0628AAA0A,628,Penha - Nova América
+O0629AAA0A,629,Irajá - Saens Peña
+O0629AAN0A,SN629,Irajá - Saens Peña
+O0630AAA0A,630,Penha (IAPI) - Saens Peña
+O0634AAA0A,634,Bananal - Saens Peña
+O0635AAA0A,635,Bananal - Saens Peña
+O0635AAP0A,SP635,Terminal Fundão - Saens Peña
+O0636AAA0A,636,Merck - Saens Peña
+O0636AAN0A,SN636,Merck - Saens Peña
+O0638AAA0A,638,Marechal Hermes - Saens Peña
+O0639AAA0A,639,Jardim América - Saens Peña
+O0639AAN0A,SN639,Jardim América - Saens Peña
+O0645AAA0A,645,Terminal Alvorada - Saens Peña
+O0649AAA0A,LECD126,Méier - Parque Piedade
+O0650AAA0A,650,Marechal Hermes - Engenho Novo
+O0651AAA0A,651,Cascadura - Méier
+O0652AAA0A,652,Cascadura - Méier
+O0653AAA0A,653,Terminal Deodoro - Méier
+O0663AAA0A,663,Méier - Fundão
+O0665AAA0A,665,Pavuna - Saens Peña
+O0665AAVAA,LECD147,Metrô Pavuna - Saens Peña
+O0665AAVBA,SVB665,Pavuna - Saens Peña
+O0669AAA0A,669,Pavuna - Méier
+O0669AAV0A,SV669,Pavuna - Méier
+O0678AAA0A,678,Méier - Vila Valqueire
+O0679AAA0A,679,Grotão - Méier
+O0685AAA0A,LECD140,Terminal Margaridas - Méier
+O0685AAVAA,LECD148,Terminal Margaridas - Méier
+O0685AAVBA,LECD141,Terminal Margaridas - Méier
+O0687AAA0A,687,Pavuna - Méier
+O0688AAA0A,688,Méier - Pavuna
+O0691AAA0A,691,Méier - Terminal Alvorada
+O0692AAA0A,692,Méier - Terminal Alvorada
+O0692AAV0A,SV692,Méier - Terminal Alvorada
+O0693AAA0A,693,Méier - Terminal Alvorada
+O0696AAA0A,696,Méier - Praia do Dendê
+O0696AAN0A,SN696,Méier - Praia do Dendê
+O0711AAA0A,711,Rocha Miranda - Rio Comprido
+O0712AAA0A,712,Cascadura - Irajá
+O0721AAA0A,721,Vila Cruzeiro - Cascadura
+O0731AAA0A,731,Campo Grande - Marechal Hermes
+O0731AAN0A,SN731,Campo Grande - Marechal Hermes
+O0737AAA0A,737,Santíssimo - Cascadura
+O0741AAA0A,741,Terminal Sulacap - Bangu
+O0743AAA0A,743,Terminal Sulacap - Bangu
+O0745AAA0A,745,Bangu - Cascadura
+O0746AAA0A,746,Jabour - Cascadura
+O0753AAA0A,753,Santa Cruz - Metrô Coelho Neto
+O0754AAA0A,754,Santa Cruz - Terminal Deodoro
+O0756AAA0A,756,Santa Cruz - Coelho Neto
+O0757AAA0A,757,Sepetiba - Coelho Neto
+O0759AAA0A,759,Cesarão - Coelho Neto
+O0759AAP0A,SP759,Cesarão - Terminal Deodoro
+O0764AAA0A,764,Catiri - Terminal Deodoro
+O0765AAA0A,765,Mendanha - Terminal Deodoro
+O0766AAA0A,766,Madureira - Freguesia
+O0766AAP0A,SP766,Três Rios - Madureira
+O0770AAA0A,770,Campo Grande - Metrô Coelho Neto
+O0771AAA0A,771,Campo Grande - Metrô Coelho Neto
+O0774AAA0A,774,Madureira - Jardim América
+O0774AAV0A,LECD142,Madureira - Jardim América
+O0775AAA0A,775,Jardim América - Madureira
+O0777AAV0A,SV777,Padre Miguel - Madureira
+O0778AAA0A,778,Pavuna - Cascadura
+O0779AAA0A,779,Metrô Pavuna - Terminal Madureira
+O0779AAN0A,SN779,Metrô Pavuna - Terminal Madureira
+O0780AAA0A,780,Metrô Pavuna - Terminal Madureira
+O0783AAA0A,783,Terminal Deodoro - Praça Seca
+O0785AAA0A,785,Cascadura - Marechal Hermes
+O0786AAA0A,786,Terminal Campo Grande - Cascadura
+O0788AAA0A,788,Terminal Campo Grande - Terminal Deodoro
+O0790AAA0A,790,Campo Grande - Cascadura
+O0790AAN0A,SN790,Campo Grande - Cascadura
+O0790AAV0A,SV790,Campo Grande - Cascadura
+O0791AAA0A,791,Padre Miguel - Terminal Deodoro
+O0793AAA0A,793,Pavuna - Terminal Sulacap
+O0794AAA0A,794,Bangu - Cascadura
+O0794AAN0A,SN794,Jabour - Cascadura
+O0795AAP0A,SP795,Pavuna - Terminal Deodoro
+O0796AAA0A,796,Campo Grande - Terminal Deodoro
+O0798AAA0A,798,Campo Grande - Terminal Deodoro
+O0799AAA0A,799,Metrô Pavuna - Bangu
+O0801AAA0A,801,Bangu - Taquara
+O0801AAP0A,SP801,Bangu - Terminal Sulacap
+O0802AAA0A,802,Terminal Campo Grande - Bangu
+O0803AAA0A,803,Jabour - Taquara
+O0803AAN0A,SN803,Jabour - Taquara
+O0803AAP0A,SP803,Jabour - Terminal Sulacap
+O0804AAA0A,804,Terminal Curral Falso - Campo Grande
+O0805AAA0A,805,Terminal Alvorada - Jardim Oceânico
+O0805AAN0A,SN805,Terminal Alvorada - Jardim Oceânico
+O0805AAP0A,SP805,Terminal Alvorada - Passarela da Barra
+O0807AAA0A,807,Jesuítas - Terminal Curral Falso
+O0808AAA0A,808,Salim - Campo Grande
+O0809AAA0A,809,Sagrado Coração - Santa Cruz
+O0810AAA0A,810,Terminal Taquara - Pontal
+O0810AAN0A,SN810,Terminal Taquara - Pontal
+O0810AAP0A,SP810,Terminal Taquara - Vargem Grande
+O0812AAA0A,812,Carobinha - Bangu
+O0817AAA0A,817,Piabas - Vargem Grande
+O0819AAA0A,819,Jardim Bangu - Bangu
+O0820AAA0A,820,Rio da Prata - Terminal Mato Alto
+O0821AAA0A,821,Campo Grande - Corcundinha
+O0821AAN0A,SN821,Campo Grande - Corcundinha
+O0822AAA0A,822,Campo Grande - Corcundinha
+O0825AAA0A,825,Campo Grande - Jesuítas
+O0825AAN0A,SN825,Campo Grande - Jesuítas
+O0826AAA0A,826,Carobinha - Campo Grande
+O0829AAA0A,829,Gardênia Azul - Freguesia
+O0830AAA0A,830,Pedregoso - Campo Grande
+O0831AAA0A,831,Colônia - Terminal Taquara
+O0831AAV0A,SV831,Colônia - Terminal Taquara
+O0833AAA0A,833,Conjunto Manguariba - Campo Grande
+O0834AAA0A,834,Terminal Campo Grande - Cabuçu de Baixo
+O0835AAA0A,835,Largo do Correia - Terminal Campo Grande
+O0836AAA0A,836,Rio da Prata - Terminal Campo Grande
+O0837AAA0A,837,Terminal Campo Grande - Conjunto da Marinha
+O0838AAA0A,838,Terminal Campo Grande - Terminal Magarça
+O0840AAA0A,840,São Fernando - Campo Grande
+O0840AAN0A,SN840,São Fernando - Campo Grande
+O0841AAA0A,841,Campo Grande - Inhoaíba
+O0842AAA0A,842,Paciência - Campo Grande
+O0843AAA0A,843,Boa Esperança - Campo Grande
+O0844AAA0A,844,Jardim Oceânico - Barrinha
+O0845AAA0A,845,Cantagalo - Terminal Campo Grande
+O0846AAA0A,846,Rio da Prata - Terminal Campo Grande
+O0846AAN0A,SN846,Rio da Prata - Terminal Campo Grande
+O0847AAA0A,847,Rio da Prata - Terminal Campo Grande
+O0848AAA0A,848,Terminal Campo Grande - Monte Santo
+O0848AAN0A,SN848,Terminal Campo Grande - Monte Santo
+O0849AAA0A,849,Base Aérea de Santa Cruz - Campo Grande
+O0850AAA0A,850,Mendanha - Campo Grande
+O0851AAA0A,851,Campo Grande - Escola Amazonas
+O0852AAA0A,852,Terminal Campo Grande - Pedra de Guaratiba
+O0853AAA0A,853,Terminal Mato Alto - Terminal Deodoro
+O0853AAN0A,SN853,Terminal Mato Alto - Terminal Deodoro
+O0853AAV0A,SV853,Terminal Mato Alto - Terminal Deodoro
+O0854AAAAA,854,Terminal Campo Grande - Ilha de Guaratiba
+O0855AAA0A,855,Terminal Magarça - Terminal Deodoro
+O0856AAA0A,856,Capoeira Grande - Terminal Campo Grande
+O0857AAA0A,857,Terminal Campo Grande - Terminal Pingo d'Água
+O0857AAN0A,SN857,Terminal Campo Grande - Terminal Pingo D'Água
+O0859AAA0A,859,Covanca - Largo do Tanque
+O0861AAA0A,861,Rio das Pedras - Curicica
+O0861AAN0A,SN861,Rio das Pedras - Curicica
+O0862AAA0A,862,Rio das Pedras - Barra da Tijuca
+O0863AAA0A,863,Rio das Pedras - Barra da Tijuca
+O0863AAV0A,SV863,Rio das Pedras - Barra da Tijuca
+O0864AAA0A,864,Terminal Campo Grande - Terminal Sulacap
+O0864AAP0A,SP864,Terminal Campo Grande - Bangu
+O0865AAA0A,865,Pau da Fome - Terminal Taquara
+O0866AAA0A,866,Terminal Campo Grande - Pedra de Guaratiba
+O0866AAV0A,SV866,Terminal Campo Grande - Terminal Pingo d'Água
+O0867AAA0A,867,Barra de Guaratiba - Terminal Campo Grande
+O0867AAN0A,SN867,Barra de Guaratiba - Terminal Campo Grande
+O0868AAA0A,868,Urucânia - Campo Grande
+O0869AAA0A,869,Santa Margarida - Campo Grande
+O0870AAA0A,870,Sepetiba - Santa Cruz
+O0871AAA0A,871,Terminal Pingo d'Água - Cesarão
+O0872AAA0A,872,Praia de Sepetiba - Terminal Mato Alto
+O0878AAA0A,878,Tanque - Barra da Tijuca
+O0878AAN0A,SN878,Tanque - Barra da Tijuca
+O0878AAV0A,SV878,Tanque - Barra da Tijuca
+O0880AAA0A,880,Rio das Pedras - Terminal Alvorada
+O0880AAN0A,SN880,Rio das Pedras - Terminal Alvorada
+O0881AAA0A,881,Taquara - Terminal Alvorada
+O0883AAA0A,883,Terminal Mato Alto - Terminal Deodoro
+O0884AAA0A,884,Sepetiba - Terminal Campo Grande
+O0884AAN0A,SN884,Sepetiba - Terminal Campo Grande
+O0885AAA0A,885,Terminal Mato Alto - Santa Cruz
+O0885AAN0A,SN885,Terminal Mato Alto - Santa Cruz
+O0892AAA0A,892,São Benedito - Santa Cruz
+O0893AAA0A,893,Jardim Palmares - Campo Grande
+O0893AAN0A,SN893,Jardim Palmares - Campo Grande
+O0894AAA0A,894,Terminal Campo Grande - Jardim Moriçaba
+O0895AAA0A,895,Serrinha - Campo Grande
+O0895AAN0A,SN895,Serrinha - Campo Grande
+O0897AAA0A,897,Paciência - Terminal Pingo d'Água
+O0897AAN0A,SN897,Santa Cruz - Terminal Pingo d'Água
+O0898AAA0A,898,Sepetiba - Campo Grande
+O0898AAN0A,SN898,Sepetiba - Campo Grande
+O0899AAA0A,899,Barra de Guaratiba - Terminal Recreio
+O0899AAV0A,SV899,Barra de Guaratiba - Terminal Recreio
+O0900AAA0A,900,Taquara - Downtown
+O0901AAA0A,901,Bonsucesso - Bananal
+O0901AAVBA,SVB901,Bonsucesso - Bananal
+O0905AAA0A,905,Bonsucesso - Irajá
+O0906AAA0A,906,Jardim América - Caju
+O0908AAA0A,908,Terminal Deodoro - Bonsucesso
+O0908AAN0A,SN908,Terminal Deodoro - Bonsucesso
+O0908AAV0A,SV908,Terminal Deodoro - Bonsucesso
+O0910AAA0A,910,Bananal - Irajá
+O0913AAA0A,913,Del Castilho - Fundão
+O0915AAA0A,915,Bonsucesso - Aeroporto Internacional do RJ
+O0917AAA0A,917,Padre Miguel - Bonsucesso
+O0917AAV0A,SV917,Padre Miguel - Bonsucesso
+O0918AAA0A,918,Bangu - Bonsucesso
+O0918AAP0A,SP918,Jardim Violeta - Terminal Deodoro
+O0919AAA0A,919,Pavuna - Bonsucesso
+O0919AAN0A,SN919,Pavuna - Maré
+O0920AAA0A,920,Pavuna - Bonsucesso
+O0921AAA0A,921,Bancários - Ribeira
+O0921AAV0A,SV921,Bancários - Ribeira
+O0922AAA0A,922,Tubiacanga - Terminal Fundão
+O0922AAV0A,SV922,Tubiacanga - Fundão
+O0925AAA0A,925,Bancários - Aeroporto Internacional do RJ
+O0926AAA0A,926,Senador Camará - Penha
+O0928AAA0A,928,Marechal Hermes - Bonsucesso
+O0932AAA0A,932,Gardênia Azul - Tanque
+O0940AAA0A,940,Ramos (Praia) - Madureira
+O0944AAA0A,LECD143,Metrô Pavuna - Terminal Margaridas
+O0946AAA0A,946,Pavuna - Engenho da Rainha
+O0950AAA0A,LECD144,Metrô Vicente de Carvalho - Terminal Margaridas
+O0951AAA0A,LECD145,Metrô Vicente de Carvalho - Terminal Margaridas
+O0954AAA0A,954,Terminal Taquara - Recreio dos Bandeirantes
+O0954AAN0A,SN954,Terminal Taquara - Recreio dos Bandeirantes
+O0959AAA0A,LECD146,Metrô Vicente de Carvalho - Terminal Margaridas
+O0961AAA0A,961,Rio das Pedras - Recreio dos Bandeirantes
+O0975AAA0A,975,Madureira - Terminal Fundão
+O0979AAA0A,979,Terminal Madureira - Terminal Fundão
+O0987AAA0A,987,Gardênia Azul - Pechincha
+O0990AAA0A,990,Merck - Joatinga

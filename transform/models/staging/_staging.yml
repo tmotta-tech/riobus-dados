@@ -11,7 +11,7 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: ["brt", "sppo"]
+                values: ["brt", "onibus"]
       - name: veiculo_id
         data_tests: [not_null]
       - name: idade_gps_s

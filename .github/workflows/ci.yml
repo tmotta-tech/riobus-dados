@@ -22,6 +22,8 @@ jobs:
         run: ruff check .
       - name: Testes unitários
         run: pytest -q
+      - name: Testes do agendador
+        run: node --test agendador/index.test.js
       - name: dbt build com dados de amostra
         env:
           RIOBUS_DADOS: amostra
