@@ -1,11 +1,9 @@
 name: Coleta
 
 # Grava uma coleta por execução no branch `dados` (camada bronze em Parquet).
-# O GitHub pode atrasar execuções agendadas em horários de pico; o atraso real
-# fica registrado em `coletado_em`, então não distorce a métrica.
+# Disparado a cada 10 minutos pelo Worker em agendador/. O horário real de cada
+# coleta fica registrado em `coletado_em`.
 on:
-  schedule:
-    - cron: "*/10 * * * *"
   workflow_dispatch:
 
 permissions:

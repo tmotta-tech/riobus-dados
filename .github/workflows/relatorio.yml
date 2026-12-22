@@ -3,9 +3,8 @@ name: Relatório
 # Compacta os dias encerrados, reescreve o branch `dados` em um único commit
 # (para o repositório não crescer com o histórico de arquivos pequenos),
 # roda o dbt e publica o relatório no GitHub Pages.
+# Disparado a cada 3 horas pelo Worker em agendador/.
 on:
-  schedule:
-    - cron: "5 */3 * * *"
   workflow_dispatch:
 
 permissions:
